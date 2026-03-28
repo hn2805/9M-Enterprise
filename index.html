@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9M Enterprise, LLC — Business Consulting & Strategic Advisory</title>
+<meta name="description" content="9M Enterprise delivers elite business consulting across wealth management, real estate investment, technology transfer, aerospace & automotive operations, and AI compliance.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0e1f5c;
+    --navy-mid:   #172880;
+    --navy-dark:  #090f2e;
+    --crimson:    #c0112e;
+    --crimson-hi: #e8203a;
+    --gold:       #c9a84c;
+    --white:      #ffffff;
+    --off-white:  #f3f5fb;
+    --smoke:      #e8ecf5;
+    --gray:       #7a849a;
+    --text:       #1a2240;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--navy-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 5%; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--crimson); margin-bottom: .9rem;
+  }
+  .tag::before { content: ''; display: block; width: 26px; height: 2px; background: var(--crimson); }
+  .tag.light { color: rgba(201,168,76,.85); }
+  .tag.light::before { background: var(--gold); }
+
+  h2.headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 900;
+    line-height: .96; letter-spacing: -.025em; color: var(--navy); margin-bottom: 1rem;
+  }
+  h2.headline.white { color: var(--white); }
+  .sub { font-size: 1rem; font-weight: 300; line-height: 1.8; color: var(--gray); max-width: 560px; }
+  .sub.light { color: rgba(255,255,255,.55); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .9rem;
+    letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+    padding: .8rem 2rem;
+    clip-path: polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+    transition: background .25s, transform .2s; cursor: pointer; border: none; outline: none;
+  }
+  .btn-red { background: var(--crimson); color: var(--white); }
+  .btn-red:hover { background: var(--crimson-hi); transform: translateY(-2px); }
+  .btn-navy { background: var(--navy); color: var(--white); }
+  .btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.35); clip-path: none; padding: .8rem 2rem;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.08); border-color: white; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: 70px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(9,15,46,.96); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,.07); transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 6px 40px rgba(0,0,0,.4); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-type {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2rem;
+    letter-spacing: -.04em; color: var(--white); display: flex; align-items: center;
+  }
+  .logo-d {
+    width: 13px; height: 13px; background: var(--crimson); transform: rotate(45deg);
+    margin: 0 3px; flex-shrink: 0; box-shadow: 0 0 12px rgba(192,17,46,.6);
+  }
+  .logo-wrap { display: flex; flex-direction: column; margin-left: .6rem; }
+  .logo-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .04em; color: rgba(255,255,255,.85); }
+  .logo-sub { font-family: 'Barlow Condensed', sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+
+  .nav-links { list-style: none; display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: .85rem;
+    letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.65);
+    text-decoration: none; transition: color .2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1.5px; background: var(--crimson);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta a {
+    background: var(--crimson); color: var(--white) !important;
+    padding: .45rem 1.3rem;
+    clip-path: polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); font-size: .8rem;
+  }
+  .nav-cta a::after { display: none !important; }
+  .nav-cta a:hover { background: var(--crimson-hi) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative; overflow: hidden; min-height: 100vh;
+    display: flex; align-items: center; background: var(--navy-dark); padding-top: 70px;
+  }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size: 60px 60px; }
+  .hero-tri-1 { position: absolute; bottom: 0; right: -2%; width: 52%; height: 68%; background: linear-gradient(135deg,var(--crimson) 0%,#8c0d22 100%); clip-path: polygon(100% 100%,0% 100%,100% 0%); opacity: .85; }
+  .hero-tri-2 { position: absolute; bottom: 0; right: 0; width: 36%; height: 52%; background: rgba(255,255,255,.04); clip-path: polygon(100% 100%,0% 100%,100% 0%); }
+  .hero-tri-3 { position: absolute; bottom: 0; left: 0; width: 28%; height: 40%; background: rgba(14,31,92,.5); clip-path: polygon(0% 100%,0% 0%,100% 100%); }
+  .geo-d1 { position: absolute; top: 22%; right: 28%; width: 44px; height: 44px; background: var(--crimson); transform: rotate(45deg); opacity: .7; animation: floatD 7s ease-in-out infinite; box-shadow: 0 0 24px rgba(192,17,46,.5); }
+  .geo-d2 { position: absolute; top: 55%; right: 16%; width: 20px; height: 20px; background: var(--gold); transform: rotate(45deg); opacity: .5; animation: floatD 9s ease-in-out infinite reverse; }
+  .geo-d3 { position: absolute; top: 38%; left: 12%; width: 12px; height: 12px; background: rgba(255,255,255,.2); transform: rotate(45deg); animation: floatD 11s ease-in-out infinite; }
+  @keyframes floatD { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(-16px); } }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;
+    padding: 6rem 5%; max-width: 1240px; margin: 0 auto; width: 100%;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .hero-eyebrow span { opacity: .55; }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+    font-size: clamp(3rem, 5.5vw, 5rem); line-height: .92; letter-spacing: -.03em;
+    color: var(--white); margin-bottom: 1.4rem; animation: up .9s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--crimson); }
+  .hero h1 .gold { color: var(--gold); }
+  .hero-desc { font-size: 1.05rem; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); max-width: 500px; margin-bottom: 2.2rem; animation: up .9s .15s ease both; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: up .9s .28s ease both; }
+  @keyframes up { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero-pillars { display: flex; flex-direction: column; gap: .7rem; animation: up .9s .4s ease both; }
+  .pillar {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+    border-left: 2px solid var(--crimson); padding: 1rem 1.2rem;
+    transition: background .3s, border-left-color .3s;
+  }
+  .pillar:hover { background: rgba(255,255,255,.07); border-left-color: var(--gold); }
+  .pillar-icon { width: 36px; height: 36px; flex-shrink: 0; background: rgba(192,17,46,.2); transform: rotate(45deg); display: flex; align-items: center; justify-content: center; }
+  .pillar-icon svg { transform: rotate(-45deg); width: 16px; height: 16px; }
+  .pillar-label { font-family: 'Barlow Condensed', sans-serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--white); }
+  .pillar-sub { font-size: .78rem; color: rgba(255,255,255,.42); margin-top: 1px; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--off-white); border-top: 3px solid var(--crimson); padding: 2.5rem 5%; }
+  .trust-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: space-between; }
+  .trust-label { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); font-weight: 600; white-space: nowrap; }
+  .trust-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .tstat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.4rem; font-weight: 900; line-height: 1; color: var(--navy); }
+  .tstat-num sup { font-size: 1rem; color: var(--crimson); }
+  .tstat-txt { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-top: 2px; }
+  .trust-divider { width: 1px; height: 48px; background: var(--smoke); }
+
+  /* ABOUT */
+  #about { padding: 7rem 5%; background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: center; max-width: 1240px; margin: 0 auto; }
+  .about-visual { position: relative; height: 500px; }
+  .av-main { position: absolute; top: 0; left: 0; width: 75%; height: 78%; background: var(--navy); overflow: hidden; }
+  .av-main-inner { position: absolute; inset: 0; background: linear-gradient(135deg,var(--navy-mid) 0%,var(--navy-dark) 100%); display: flex; flex-direction: column; padding: 2.5rem; justify-content: flex-end; }
+  .av-main-inner h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: .5rem; }
+  .av-main-inner p { font-size: .82rem; color: rgba(255,255,255,.45); line-height: 1.6; }
+  .av-accent { position: absolute; bottom: 0; right: 0; width: 52%; height: 52%; background: var(--crimson); overflow: hidden; }
+  .av-accent-lines { position: absolute; inset: 0; background-image: repeating-linear-gradient(-45deg,transparent,transparent 12px,rgba(255,255,255,.07) 12px,rgba(255,255,255,.07) 13px); }
+  .av-diamond { position: absolute; z-index: 4; top: 50%; left: 50%; margin: -32px 0 0 -14px; width: 28px; height: 28px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 6px white, 0 0 0 8px var(--crimson); }
+  .av-float { position: absolute; bottom: 18%; right: -20px; background: var(--white); padding: 1rem 1.5rem; box-shadow: 0 12px 40px rgba(0,0,0,.12); border-left: 3px solid var(--gold); z-index: 5; }
+  .av-float-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+  .av-float-txt { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
+
+  .about-text .sub { margin-bottom: 1rem; max-width: 100%; }
+  .mission-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+  .mission-list li { display: flex; align-items: flex-start; gap: .9rem; padding: .9rem 1.1rem; background: var(--off-white); border-right: 3px solid transparent; transition: border-color .3s, background .3s; }
+  .mission-list li:hover { border-right-color: var(--crimson); background: var(--smoke); }
+  .mission-list li::before { content: ''; width: 9px; height: 9px; flex-shrink: 0; background: var(--crimson); transform: rotate(45deg); margin-top: 5px; }
+  .mission-list li strong { display: block; font-size: .9rem; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .mission-list li span { font-size: .83rem; color: var(--gray); line-height: 1.55; }
+
+  /* SERVICES */
+  #services { padding: 7rem 5%; background: var(--navy-dark); position: relative; overflow: hidden; }
+  #services::before { content: ''; position: absolute; top: 0; right: 0; width: 40%; height: 100%; background: radial-gradient(ellipse at right center,rgba(192,17,46,.08) 0%,transparent 70%); }
+  .services-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 3.5rem; flex-wrap: wrap; max-width: 1240px; margin-left: auto; margin-right: auto; }
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: rgba(255,255,255,.05); max-width: 1240px; margin: 0 auto; }
+  .svc { background: rgba(9,15,46,.8); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background .35s; cursor: default; }
+  .svc::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,var(--crimson),var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+  .svc:hover { background: rgba(14,31,92,.5); }
+  .svc:hover::after { transform: scaleX(1); }
+  .svc-num { font-family: 'Barlow Condensed', sans-serif; font-size: 4rem; font-weight: 900; line-height: 1; color: rgba(255,255,255,.04); margin-bottom: .6rem; transition: color .3s; }
+  .svc:hover .svc-num { color: rgba(192,17,46,.12); }
+  .svc-icon { width: 46px; height: 46px; background: rgba(192,17,46,.15); transform: rotate(45deg); margin-bottom: 1.4rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(192,17,46,.3); transition: background .3s; }
+  .svc:hover .svc-icon { background: rgba(192,17,46,.3); }
+  .svc-icon svg { transform: rotate(-45deg); width: 20px; height: 20px; }
+  .svc h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; color: var(--white); margin-bottom: .5rem; }
+  .svc-tag { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,168,76,.3); padding: 2px 8px; margin-bottom: .8rem; }
+  .svc p { font-size: .88rem; line-height: 1.75; color: rgba(255,255,255,.48); }
+  .svc ul { list-style: none; margin-top: .9rem; display: flex; flex-direction: column; gap: .4rem; }
+  .svc ul li { font-size: .82rem; color: rgba(255,255,255,.4); padding-left: 1rem; position: relative; }
+  .svc ul li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; background: var(--crimson); transform: rotate(45deg); }
+
+  /* SECTORS */
+  #sectors { padding: 7rem 5%; background: var(--off-white); }
+  .sectors-inner { max-width: 1240px; margin: 0 auto; }
+  .sectors-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 3.5rem; }
+  .sectors-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+  .sector-card { background: var(--white); padding: 2.2rem 2rem; border-bottom: 3px solid transparent; transition: border-color .3s, box-shadow .3s, transform .3s; position: relative; overflow: hidden; }
+  .sector-card::before { content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: var(--off-white); clip-path: polygon(100% 0,0 0,100% 100%); transition: background .3s; }
+  .sector-card:hover { border-color: var(--crimson); box-shadow: 0 12px 40px rgba(14,31,92,.1); transform: translateY(-4px); }
+  .sector-card:hover::before { background: rgba(192,17,46,.08); }
+  .sector-badge { display: inline-flex; align-items: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--crimson); margin-bottom: .6rem; }
+  .sector-badge::before { content: ''; width: 5px; height: 5px; background: var(--crimson); transform: rotate(45deg); }
+  .sector-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: .5rem; }
+  .sector-card p { font-size: .88rem; line-height: 1.72; color: var(--gray); }
+  .sector-features { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+  .sf { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: var(--off-white); color: var(--navy); padding: 3px 10px; border: 1px solid var(--smoke); transition: background .2s, color .2s; }
+  .sector-card:hover .sf { background: rgba(192,17,46,.07); border-color: rgba(192,17,46,.2); color: var(--crimson); }
+
+  /* APPROACH */
+  #approach { padding: 7rem 5%; background: var(--white); }
+  .approach-inner { max-width: 1240px; margin: 0 auto; }
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; position: relative; }
+  .steps::before { content: ''; position: absolute; left: 23px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom,var(--crimson),var(--smoke)); }
+  .step { display: flex; gap: 1.2rem; padding: 1.5rem 0; }
+  .step-circle { width: 46px; height: 46px; flex-shrink: 0; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 800; color: var(--white); position: relative; z-index: 1; transition: background .3s; }
+  .step:hover .step-circle { background: var(--crimson); }
+  .step-body { padding-top: .2rem; }
+  .step-body h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--navy); margin-bottom: .3rem; }
+  .step-body p { font-size: .88rem; color: var(--gray); line-height: 1.65; }
+
+  .approach-aside { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .kpi-box { background: var(--navy); padding: 2rem; position: relative; overflow: hidden; }
+  .kpi-box::after { content: ''; position: absolute; bottom: -20px; right: -20px; width: 80px; height: 80px; background: var(--crimson); transform: rotate(45deg); opacity: .25; }
+  .kpi-box-title { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+  .kpi { text-align: center; }
+  .kpi-val { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--white); line-height: 1; }
+  .kpi-val small { font-size: 1rem; color: var(--crimson); }
+  .kpi-lbl { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-top: 3px; }
+  .cta-strip { background: var(--crimson); padding: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .cta-strip h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 900; color: var(--white); }
+  .cta-strip p { font-size: .82rem; color: rgba(255,255,255,.65); margin-top: 2px; }
+
+  /* CONTACT */
+  #contact { padding: 7rem 5%; background: var(--navy-dark); position: relative; overflow: hidden; }
+  #contact::before { content: ''; position: absolute; bottom: 0; left: 0; width: 35%; height: 50%; background: rgba(192,17,46,.06); clip-path: polygon(0 100%,0 0,100% 100%); }
+  .contact-inner { max-width: 1240px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .cd-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .cd-icon { width: 40px; height: 40px; flex-shrink: 0; background: rgba(192,17,46,.2); transform: rotate(45deg); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(192,17,46,.35); }
+  .cd-icon svg { transform: rotate(-45deg); width: 16px; height: 16px; }
+  .cd-label { font-family: 'Barlow Condensed', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 2px; }
+  .cd-value { font-size: .95rem; font-weight: 400; color: rgba(255,255,255,.8); text-decoration: none; transition: color .2s; }
+  .cd-value:hover { color: var(--crimson); }
+
+  .form-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--white); margin-bottom: 1.5rem; }
+  .cform { display: flex; flex-direction: column; gap: .9rem; }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .fg { display: flex; flex-direction: column; gap: .35rem; }
+  .fg label { font-family: 'Barlow Condensed', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+  .fg input, .fg select, .fg textarea { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); padding: .75rem 1rem; color: rgba(255,255,255,.85); font-family: 'Barlow', sans-serif; font-size: .9rem; outline: none; transition: border-color .25s, background .25s; }
+  .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,.22); }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: rgba(192,17,46,.6); background: rgba(255,255,255,.07); }
+  .fg select option { background: var(--navy-dark); color: white; }
+  .fg textarea { resize: vertical; min-height: 110px; }
+  .form-disclaimer { font-size: .75rem; color: rgba(255,255,255,.25); line-height: 1.5; }
+
+  /* FOOTER */
+  footer { background: #06091d; border-top: 2px solid rgba(192,17,46,.4); padding: 2.5rem 5%; }
+  .footer-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-copy { font-size: .75rem; color: rgba(255,255,255,.28); font-family: 'Barlow Condensed', sans-serif; letter-spacing: .06em; }
+  .footer-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-nav a { font-family: 'Barlow Condensed', sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.33); text-decoration: none; transition: color .2s; }
+  .footer-nav a:hover { color: var(--crimson); }
+  .footer-diamond { width: 8px; height: 8px; background: var(--crimson); transform: rotate(45deg); opacity: .6; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2,1fr); } .hero-inner { grid-template-columns: 1fr; padding: 4rem 5%; } .hero-pillars { display: none; } }
+  @media (max-width: 768px) { .about-grid,.contact-grid,.approach-grid,.sectors-header { grid-template-columns: 1fr; } .about-visual { display: none; } .services-grid,.sectors-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .frow { grid-template-columns: 1fr; } .kpi-row { grid-template-columns: repeat(2,1fr); } .trust-stats { gap: 1.5rem; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#home" class="nav-logo">
+    <div class="logo-type"><span>9</span><div class="logo-d"></div><span>M</span></div>
+    <div class="logo-wrap">
+      <span class="logo-name">Enterprise</span>
+      <span class="logo-sub">Strategic Advisory</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#sectors">Industries</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li class="nav-cta"><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-tri-1"></div><div class="hero-tri-2"></div><div class="hero-tri-3"></div>
+  <div class="geo-d1"></div><div class="geo-d2"></div><div class="geo-d3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div style="width:28px;height:1.5px;background:var(--gold);"></div>
+        9M Enterprise, LLC <span>&nbsp;·&nbsp; Wilmington, DE</span>
+      </div>
+      <h1>Where Capital<br>Meets <em>Strategy.</em><br>Precision <span class="gold">Delivers.</span></h1>
+      <p class="hero-desc">We advise high-performing businesses and investors navigating wealth growth, real estate markets, advanced technology sectors, and the evolving landscape of data governance and AI compliance.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-red">Schedule a Consultation</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-pillars">
+      <div class="pillar">
+        <div class="pillar-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div><div class="pillar-label">Wealth & Real Estate</div><div class="pillar-sub">Investment strategy · Portfolio growth · Asset management</div></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+        <div><div class="pillar-label">Technology Transfer</div><div class="pillar-sub">IP licensing · R&D commercialization · Innovation bridge</div></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div><div class="pillar-label">Aerospace & Auto Operations</div><div class="pillar-sub">High-tech component management · Supply chain · QA</div></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div><div class="pillar-label">Data & AI Compliance</div><div class="pillar-sub">Regulatory frameworks · Risk governance · AI ethics</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-label">Trusted by enterprises across<br>finance, technology & industry</div>
+    <div class="trust-stats">
+      <div class="tstat"><div class="tstat-num">$2B<sup>+</sup></div><div class="tstat-txt">Assets Advised</div></div>
+      <div class="trust-divider"></div>
+      <div class="tstat"><div class="tstat-num">15<sup>+</sup></div><div class="tstat-txt">Years Experience</div></div>
+      <div class="trust-divider"></div>
+      <div class="tstat"><div class="tstat-num">200<sup>+</sup></div><div class="tstat-txt">Clients Served</div></div>
+      <div class="trust-divider"></div>
+      <div class="tstat"><div class="tstat-num">4</div><div class="tstat-txt">Practice Areas</div></div>
+      <div class="trust-divider"></div>
+      <div class="tstat"><div class="tstat-num">98<sup>%</sup></div><div class="tstat-txt">Client Retention</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="av-main"><div class="av-main-inner"><h3>Integrated Advisory.<br>Measurable Outcomes.</h3><p>Combining financial acumen, technical depth, and regulatory expertise to deliver value at every stage of your enterprise journey.</p></div></div>
+      <div class="av-accent"><div class="av-accent-lines"></div></div>
+      <div class="av-diamond"></div>
+      <div class="av-float"><div class="av-float-num">AAA</div><div class="av-float-txt">Client Trust Rating</div></div>
+    </div>
+    <div class="about-text">
+      <div class="tag">About 9M Enterprise</div>
+      <h2 class="headline">A Firm Built on<br>Conviction & Expertise</h2>
+      <p class="sub">9M Enterprise, LLC is a Wilmington, Delaware-based strategic advisory firm serving businesses, institutional investors, and technology innovators. We operate at the intersection of finance, engineering, and governance — bringing clarity and conviction to complex challenges.</p>
+      <p class="sub" style="margin-top:.8rem;">Our advisors bring hands-on experience across Wall Street, Silicon Valley, and the aerospace and automotive industries, delivering integrated solutions that go beyond conventional consulting.</p>
+      <ul class="mission-list">
+        <li><strong>Capital Intelligence</strong><span>We structure and protect wealth through disciplined investment frameworks, real estate strategies, and business valuation expertise.</span></li>
+        <li><strong>Engineering Acumen</strong><span>Our team understands the technical realities of high-precision manufacturing, technology licensing, and advanced component operations in aerospace and automotive sectors.</span></li>
+        <li><strong>Governance Leadership</strong><span>We guide organizations through the rapidly evolving landscape of AI regulation, data law, and enterprise risk management.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-top">
+    <div><div class="tag light">What We Do</div><h2 class="headline white">Our Core Practice Areas</h2></div>
+    <div><p class="sub light">Each practice is led by specialists who live in the details — and deliver at the highest level of performance and accountability.</p></div>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-icon"><svg fill="none" stroke="var(--gold)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="svc-tag">Wealth Strategy</div>
+      <h3>Business Wealth Management</h3>
+      <p>We design comprehensive wealth-building frameworks for business owners and executives — aligning business equity, personal assets, and long-term financial objectives.</p>
+      <ul><li>Business valuation & exit strategy planning</li><li>Entity structuring for tax efficiency</li><li>Executive compensation & wealth transfer</li><li>Mergers, acquisitions & capital raises</li></ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-icon"><svg fill="none" stroke="var(--gold)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="svc-tag">Real Estate</div>
+      <h3>Real Estate Investment Advisory</h3>
+      <p>From market analysis to portfolio scaling, we guide investors through complex real estate opportunities — commercial, industrial, and residential — with institutional-grade rigor.</p>
+      <ul><li>Commercial & industrial acquisition strategy</li><li>Real estate portfolio optimization</li><li>Development feasibility & due diligence</li><li>1031 exchange & tax-deferred strategies</li></ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-icon"><svg fill="none" stroke="var(--gold)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+      <div class="svc-tag">Innovation</div>
+      <h3>Technology Transfer</h3>
+      <p>We bridge the gap between research institutions, innovators, and commercial markets — managing IP licensing, R&D commercialization, and cross-border technology transactions.</p>
+      <ul><li>Intellectual property strategy & licensing</li><li>University–industry collaboration models</li><li>Technology readiness assessments (TRL)</li><li>International tech transfer agreements</li></ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-icon"><svg fill="none" stroke="var(--gold)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg></div>
+      <div class="svc-tag">Operations</div>
+      <h3>High-Tech Component Operations</h3>
+      <p>Specialized operations management for manufacturers and suppliers of high-precision components in the automotive and aerospace sectors — from production to delivery.</p>
+      <ul><li>Aerospace-grade QA & AS9100 alignment</li><li>Automotive tier supplier optimization (IATF 16949)</li><li>Supply chain resilience & logistics</li><li>Lean manufacturing & production scaling</li></ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-icon"><svg fill="none" stroke="var(--gold)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <div class="svc-tag">AI Governance</div>
+      <h3>Data & AI Compliance</h3>
+      <p>As AI becomes embedded in enterprise operations, we help organizations design compliant, ethical, and resilient data and AI governance frameworks that satisfy regulators and protect the business.</p>
+      <ul><li>EU AI Act, GDPR & CCPA compliance programs</li><li>Data governance architecture & policies</li><li>AI model risk assessment & auditing</li><li>Responsible AI adoption roadmaps</li></ul>
+    </div>
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <div class="svc-icon"><svg fill="none" stroke="var(--gold)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+      <div class="svc-tag">Risk Management</div>
+      <h3>Enterprise Risk & Strategic Advisory</h3>
+      <p>We provide executive leadership teams with clear-eyed risk intelligence — identifying exposure across financial, operational, regulatory, and cyber dimensions before they become crises.</p>
+      <ul><li>Enterprise risk management (ERM) frameworks</li><li>Cybersecurity posture & data privacy review</li><li>Business continuity & resilience planning</li><li>Board-level advisory & governance counsel</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <div class="sectors-inner">
+    <div class="sectors-header">
+      <div><div class="tag">Industries We Serve</div><h2 class="headline">Specialized Across<br>Critical Sectors</h2></div>
+      <p class="sub">Our expertise is domain-specific. We don't generalize — we go deep where precision and accountability matter most.</p>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div class="sector-badge">Aerospace</div>
+        <h3>Aerospace & Defense</h3>
+        <p>Supporting aerospace OEMs, tier suppliers, and defense contractors with operations consulting, AS9100 QMS alignment, supply chain optimization, and technology transfer frameworks for classified and commercial programs.</p>
+        <div class="sector-features"><span class="sf">AS9100 / NADCAP</span><span class="sf">Supplier Development</span><span class="sf">MRO Operations</span><span class="sf">ITAR Compliance</span><span class="sf">Tech Transfer</span></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-badge">Automotive</div>
+        <h3>Automotive & Mobility</h3>
+        <p>From EV powertrain suppliers to traditional Tier 1 & 2 manufacturers, we drive operational excellence, quality systems improvement, and strategic positioning in the rapidly evolving mobility ecosystem.</p>
+        <div class="sector-features"><span class="sf">IATF 16949</span><span class="sf">EV Components</span><span class="sf">Lean / Six Sigma</span><span class="sf">OEM Relations</span><span class="sf">PPAP / APQP</span></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-badge">Finance & Real Estate</div>
+        <h3>Private Wealth & Real Estate</h3>
+        <p>We serve family offices, private investors, and business owners building and preserving wealth through sophisticated investment structures, real estate portfolios, and disciplined tax and succession planning.</p>
+        <div class="sector-features"><span class="sf">Commercial RE</span><span class="sf">Industrial Assets</span><span class="sf">1031 Exchange</span><span class="sf">Entity Structuring</span><span class="sf">Exit Planning</span></div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-badge">Technology</div>
+        <h3>Technology & AI Enterprises</h3>
+        <p>We assist technology companies and AI-driven enterprises in building compliant, scalable, and ethically governed data operations — enabling growth while managing the regulatory and reputational risks of the AI era.</p>
+        <div class="sector-features"><span class="sf">EU AI Act</span><span class="sf">GDPR / CCPA</span><span class="sf">LLM Risk Audits</span><span class="sf">Data Governance</span><span class="sf">IP Strategy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="approach-inner">
+    <div class="approach-grid">
+      <div>
+        <div class="tag">How We Work</div>
+        <h2 class="headline">Our Advisory<br>Approach</h2>
+        <p class="sub">We follow a structured methodology designed to turn insight into action and action into lasting impact.</p>
+        <div class="steps">
+          <div class="step"><div class="step-circle">01</div><div class="step-body"><h4>Discovery & Diagnostic</h4><p>We conduct an intensive assessment of your business, financial position, operations, and risk landscape to develop a precise picture of where you stand and where you need to go.</p></div></div>
+          <div class="step"><div class="step-circle">02</div><div class="step-body"><h4>Strategy Design</h4><p>Tailored to your specific goals, we craft a comprehensive advisory strategy that integrates across all relevant practice areas — wealth, operations, technology, and compliance.</p></div></div>
+          <div class="step"><div class="step-circle">03</div><div class="step-body"><h4>Execution & Management</h4><p>We stay engaged through implementation — providing hands-on support, managing key workstreams, and ensuring your team has the guidance needed to execute with confidence.</p></div></div>
+          <div class="step"><div class="step-circle">04</div><div class="step-body"><h4>Monitoring & Optimization</h4><p>Performance is measured against defined KPIs. We continuously refine our approach based on outcomes, market conditions, and evolving business needs.</p></div></div>
+        </div>
+      </div>
+      <div class="approach-aside">
+        <div class="kpi-box">
+          <div class="kpi-box-title">Performance Benchmarks</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-val">98<small>%</small></div><div class="kpi-lbl">Retention</div></div>
+            <div class="kpi"><div class="kpi-val">$2B<small>+</small></div><div class="kpi-lbl">Advised</div></div>
+            <div class="kpi"><div class="kpi-val">15<small>+</small></div><div class="kpi-lbl">Years</div></div>
+            <div class="kpi"><div class="kpi-val">50<small>+</small></div><div class="kpi-lbl">Clients</div></div>
+          </div>
+        </div>
+        <div style="background:var(--off-white);padding:2rem;">
+          <div class="tag">Our Commitment</div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;color:var(--navy);margin-bottom:.8rem;">No Generic Playbooks. Ever.</h3>
+          <p style="font-size:.88rem;line-height:1.75;color:var(--gray);">Every client engagement begins with deep listening and ends with a strategy uniquely built for your context. We measure our success by your results — not billable hours.</p>
+        </div>
+        <div class="cta-strip">
+          <div><h4>Ready to start?</h4><p>Your first consultation is on us.</p></div>
+          <a href="#contact" class="btn btn-navy">Book a Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="tag light">Contact Us</div>
+        <h2 class="headline white">Let's Build<br>Something Together</h2>
+        <p class="sub light" style="margin-bottom:2.5rem;">Whether you're exploring a major investment, navigating a compliance challenge, or scaling your operations — we're ready to engage.</p>
+        <div class="contact-details">
+          <div class="cd-item">
+            <div class="cd-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+            <div><div class="cd-label">Office Address</div><span class="cd-value">1209 Orange Street, Wilmington, DE 19801</span></div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+            <div><div class="cd-label">Phone</div><a href="tel:2407392235" class="cd-value">240-739-2235</a></div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+            <div><div class="cd-label">Email</div><a href="mailto:Hiep@9M-Enterprise.com" class="cd-value">Hiep@9M-Enterprise.com</a></div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-icon"><svg fill="none" stroke="rgba(201,168,76,1)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg></div>
+            <div><div class="cd-label">Website</div><a href="https://www.9M-Enterprise.com" class="cd-value" target="_blank">www.9M-Enterprise.com</a></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="form-title">Send Us a Message</div>
+        <div class="cform">
+          <div class="frow">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="John"></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="john@company.com"></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="(000) 000-0000"></div>
+          <div class="fg">
+            <label>Practice Area of Interest</label>
+            <select>
+              <option value="">Select a service area...</option>
+              <option>Business Wealth Management</option>
+              <option>Real Estate Investment Advisory</option>
+              <option>Technology Transfer</option>
+              <option>High-Tech Component Operations — Automotive / Aerospace</option>
+              <option>Data & AI Compliance</option>
+              <option>Enterprise Risk & Strategic Advisory</option>
+              <option>Multiple / General Inquiry</option>
+            </select>
+          </div>
+          <div class="fg"><label>Company / Organization</label><input type="text" placeholder="Your company name"></div>
+          <div class="fg"><label>How Can We Help?</label><textarea placeholder="Describe your situation, challenge, or goal — the more detail, the better we can prepare for your consultation."></textarea></div>
+          <p class="form-disclaimer">By submitting this form, you agree to be contacted by 9M Enterprise, LLC. We respect your privacy and never share your information.</p>
+          <button class="btn btn-red" onclick="this.textContent='Message Sent ✓';this.style.background='#1a6e2e';setTimeout(()=>{this.textContent='Send Message';this.style.background='';},3000)">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:.4rem;">
+        <div class="logo-type" style="font-size:1.5rem;"><span>9</span><div class="logo-d" style="width:10px;height:10px;"></div><span>M</span></div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;color:rgba(255,255,255,.55);letter-spacing:.06em;">Enterprise, LLC</span>
+      </div>
+      <div class="footer-copy">© 2025 9M Enterprise, LLC. All rights reserved. · Wilmington, DE 19801</div>
+    </div>
+    <div class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#sectors">Industries</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:Hiep@9M-Enterprise.com">Hiep@9M-Enterprise.com</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <div class="footer-diamond"></div>
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.2);">Strategic Advisory</span>
+      <div class="footer-diamond"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.svc,.sector-card,.step,.pillar,.mission-list li').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(24px)';
+    el.style.transition='opacity .55s ease, transform .55s ease'; obs.observe(el);
+  });
+</script>
+</body>
+</html>
